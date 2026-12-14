@@ -3,293 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tools & Utilities - Ahmed Abdelhaleem</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            color: white;
-            margin-bottom: 50px;
-            padding: 40px 20px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        header p {
-            font-size: 1.2rem;
-            opacity: 0.95;
-            margin-bottom: 5px;
-        }
-
-        .breadcrumb {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.95rem;
-            margin-top: 15px;
-        }
-
-        .breadcrumb a {
-            color: white;
-            text-decoration: none;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
-            transition: border-color 0.3s ease;
-        }
-
-        .breadcrumb a:hover {
-            border-bottom-color: white;
-        }
-
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 50px;
-        }
-
-        .tool-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-            border-bottom: 4px solid #667eea;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tool-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-        }
-
-        .tool-card h2 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
-
-        .tool-icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .tool-description {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .tool-features {
-            margin: 15px 0;
-            font-size: 0.9rem;
-        }
-
-        .tool-features li {
-            color: #555;
-            margin-bottom: 5px;
-            margin-left: 20px;
-        }
-
-        .status-badge {
-            display: inline-block;
-            background: #fff3e0;
-            color: #f57c00;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .status-badge.available {
-            background: #e8f5e9;
-            color: #2e7d32;
-        }
-
-        .tool-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: auto;
-            padding-top: 15px;
-        }
-
-        .tool-link {
-            display: inline-block;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-            color: #667eea;
-            border: 2px solid #667eea;
-            transition: all 0.2s ease;
-        }
-
-        .tool-link:hover {
-            background: #667eea;
-            color: #fff;
-        }
-
-        .tool-link.primary {
-            background: #667eea;
-            color: #fff;
-        }
-
-        .tool-link.primary:hover {
-            background: #5568d3;
-            border-color: #5568d3;
-        }
-
-        footer {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        footer a {
-            color: white;
-            text-decoration: none;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
-            transition: border-color 0.3s ease;
-        }
-
-        footer a:hover {
-            border-bottom-color: white;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
-            }
-
-            header p {
-                font-size: 1rem;
-            }
-
-            .tools-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .tool-card {
-                padding: 20px;
-            }
-        }
-    </style>
+    <title>Tools – Ahmed Abdelhaleem</title>
+    <meta name="description" content="Open-source tools by Ahmed Abdelhaleem for backup, bare-metal recovery, virtualization and everyday work. Each one is its own repository with versioned releases.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='white'%3EAA%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://abdelhaleemahmed.github.io/style.css">
+    <link rel="stylesheet" href="hub.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t) document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🛠️ Tools & Utilities</h1>
-            <p>Open-source tools and utilities — each in its own repository</p>
-            <div class="breadcrumb">
-                <a href="https://abdelhaleemahmed.github.io/">← Back to Portfolio</a>
-            </div>
-        </header>
+    <a class="skip" href="#main">Skip to content</a>
 
-        <div class="tools-grid">
-            <!-- slimv -->
-            <div class="tool-card">
-                <div class="tool-icon">🎞️</div>
-                <h2>slimv</h2>
-                <span class="status-badge available">Available · v0.2.0</span>
-                <p class="tool-description">
-                    Shrink video course libraries to H.265/HEVC without visible quality loss.
-                    An ffmpeg-driven CLI that analyzes a library, benchmarks encoders on your
-                    own footage, re-encodes, and verifies every output before you delete a thing.
-                </p>
-                <ul class="tool-features">
-                    <li>🧠 VMAF benchmarking on your real content</li>
-                    <li>⚡ Intel Quick Sync / NVIDIA NVENC acceleration</li>
-                    <li>👁️ eyeball &amp; downscale-test to judge quality</li>
-                    <li>✅ Full-decode verify gate before deleting sources</li>
-                </ul>
-                <div class="tool-links">
-                    <a class="tool-link primary" href="https://github.com/abdelhaleemahmed/slimv">GitHub</a>
-                    <a class="tool-link" href="https://abdelhaleemahmed.github.io/slimv/docs/">Docs</a>
-                    <a class="tool-link" href="https://github.com/abdelhaleemahmed/slimv/releases">Releases</a>
-                </div>
-            </div>
-
-            <!-- YAML & Vim (placeholder) -->
-            <div class="tool-card">
-                <div class="tool-icon">🚀</div>
-                <h2>YAML &amp; Vim</h2>
-                <span class="status-badge">In Development</span>
-                <p class="tool-description">
-                    Advanced YAML editing tools and Vim plugin configurations for enhanced productivity.
-                </p>
-                <ul class="tool-features">
-                    <li>🔧 Vim RPM packages</li>
-                    <li>⚙️ YAML mastery tools</li>
-                    <li>📝 Custom configurations</li>
-                </ul>
-                <div class="tool-links">
-                    <a class="tool-link" href="https://github.com/abdelhaleemahmed">Coming soon</a>
-                </div>
-            </div>
-
-            <!-- System Tools (placeholder) -->
-            <div class="tool-card">
-                <div class="tool-icon">⚙️</div>
-                <h2>System Tools</h2>
-                <span class="status-badge">In Development</span>
-                <p class="tool-description">
-                    Automation scripts, system administration utilities, and performance monitoring tools.
-                </p>
-                <ul class="tool-features">
-                    <li>📊 Performance monitoring</li>
-                    <li>🔄 Automation scripts</li>
-                    <li>🛡️ System utilities</li>
-                </ul>
-                <div class="tool-links">
-                    <a class="tool-link" href="https://github.com/abdelhaleemahmed">Coming soon</a>
-                </div>
-            </div>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="https://abdelhaleemahmed.github.io/">Ahmed Abdelhaleem</a>
+            <nav class="nav" aria-label="Site">
+                <a href="https://abdelhaleemahmed.github.io/">Portfolio</a>
+                <a href="https://abdelhaleemahmed.github.io/interactive-tutorials/">Tutorials</a>
+                <a href="https://abdelhaleemahmed.github.io/tools-utilities/" aria-current="page">Tools</a>
+                <a href="https://abdelhaleemahmed.github.io/documentation/">Docs</a>
+                <a href="https://abdelhaleemahmed.github.io/blog/">Blog</a>
+            </nav>
+            <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">
+                <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            </button>
         </div>
+    </header>
 
-        <footer>
-            <p>
-                <strong>Tools & Utilities</strong> - Part of
-                <a href="https://abdelhaleemahmed.github.io/">Ahmed Abdelhaleem's Portfolio</a>
-            </p>
-            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.9;">
-                Each tool is an independent open-source repository &middot;
-                <a href="https://github.com/abdelhaleemahmed">GitHub</a>
-            </p>
-        </footer>
-    </div>
+    <main id="main">
+        <section class="page-head">
+            <div class="wrap">
+                <p class="label">Open source</p>
+                <h1>Tools</h1>
+                <p class="sub">Command-line tools I built for real problems in backup, recovery and day-to-day work. Each one lives in its own repository, with its own releases and issues.</p>
+            </div>
+        </section>
+
+        <section class="section section-tight">
+            <div class="wrap">
+                <h2 class="more-title more-first">Backup, recovery &amp; virtualization</h2>
+                <div class="grid grid-2">
+                    <article class="card">
+                        <header><h3>mhvtl-console</h3><span class="lang">Python</span></header>
+                        <p>Web console and CLI for mhVTL, the Linux virtual tape library. Create libraries, fill them with tapes, move cartridges with the robot, export over iSCSI, and watch each drive while a backup writes.</p>
+                        <ul class="points">
+                            <li>Web pages and CLI share the same services</li>
+                            <li>RPM for RHEL, Rocky and AlmaLinux 9</li>
+                        </ul>
+                        <footer><span class="ver">v3.5.2</span><a href="https://github.com/abdelhaleemahmed/mhvtl-console">Source</a><a href="https://github.com/abdelhaleemahmed/mhvtl-console/releases/latest">Download</a></footer>
+                    </article>
+
+                    <article class="card">
+                        <header><h3>bmr-console</h3><span class="lang">Go</span></header>
+                        <p>Answers the one question a machine in the middle of a bare-metal recovery has: can it receive a restore, and if not, which part is wrong? Checks the Bareos file daemon, its configuration and the director.</p>
+                        <ul class="points">
+                            <li>One static binary, no dependencies</li>
+                            <li>Windows PE and ReaR rescue systems</li>
+                        </ul>
+                        <footer><span class="ver">v1.3.0</span><a href="https://github.com/abdelhaleemahmed/bmr-console">Source</a><a href="https://github.com/abdelhaleemahmed/bmr-console/releases/latest">Download</a></footer>
+                    </article>
+
+                    <article class="card">
+                        <header><h3>winpe-ssh</h3><span class="lang">PowerShell</span></header>
+                        <p>An SSH server that works inside Windows PE, and the account of why Win32-OpenSSH does not: it hands each connection to a privilege-separated child that cannot run there.</p>
+                        <ul class="points">
+                            <li>Scriptable Windows recovery over SSH</li>
+                            <li>Documented root cause</li>
+                        </ul>
+                        <footer><span class="ver">write-up + server</span><a href="https://github.com/abdelhaleemahmed/winpe-ssh">Source</a></footer>
+                    </article>
+
+                    <article class="card">
+                        <header><h3>vmctl</h3><span class="lang">Python</span></header>
+                        <p>Virtual machines as code. Export a VM to YAML or JSON, recreate it anywhere, and bring up a whole lab with one command, using the same files on every hypervisor.</p>
+                        <ul class="points">
+                            <li>VirtualBox, libvirt/KVM, QEMU, VMware Workstation</li>
+                            <li>Batch management of whole fleets</li>
+                        </ul>
+                        <footer><span class="ver">v4.0.3</span><a href="https://github.com/abdelhaleemahmed/vmctl">Source</a><a href="https://github.com/abdelhaleemahmed/vmctl/releases/latest">Download</a></footer>
+                    </article>
+                </div>
+
+                <h2 class="more-title">Everyday tools</h2>
+                <div class="grid grid-2">
+                    <article class="card">
+                        <header><h3>slimv</h3><span class="lang">Python</span></header>
+                        <p>Shrinks video libraries to H.265 or AV1 without visible quality loss. Benchmarks encoders on your own footage, uses Intel Quick Sync or NVIDIA NVENC, and checks every output before you delete a source.</p>
+                        <ul class="points">
+                            <li>VMAF quality scoring</li>
+                            <li>Full-decode verification gate</li>
+                        </ul>
+                        <footer><span class="ver">v0.3.1</span><a href="https://abdelhaleemahmed.github.io/slimv/docs/">Docs</a><a href="https://github.com/abdelhaleemahmed/slimv">Source</a></footer>
+                    </article>
+
+                    <article class="card">
+                        <header><h3>servewise</h3><span class="lang">Python</span></header>
+                        <p>A safe local preview server for built static sites. It is <code>python -m http.server</code> with caching turned off, the first free port, and a check that it is the version you think it is.</p>
+                        <ul class="points">
+                            <li>One file, standard library only</li>
+                            <li>Never shares a port with another copy</li>
+                        </ul>
+                        <footer><span class="ver">v1.1.0</span><a href="https://github.com/abdelhaleemahmed/servewise">Source</a></footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>© 2026 Ahmed Abdelhaleem</p>
+            <p><a href="https://github.com/abdelhaleemahmed/tools-utilities">Source on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('theme').addEventListener('click', function () {
+            var root = document.documentElement;
+            var current = root.getAttribute('data-theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            var next = current === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+    </script>
 </body>
 </html>
